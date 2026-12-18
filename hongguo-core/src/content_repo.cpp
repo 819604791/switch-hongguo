@@ -753,7 +753,7 @@ Detail ContentRepo::detail(const std::string& seriesId) {
 StreamInfo ContentRepo::stream(const std::string& seriesId, const std::string& episodeId,
                                int maxQuality) {
   if (!isSeriesId(seriesId)) throw std::runtime_error("剧集 ID 不合法");
-  if (!isSeriesId(episodeId)) throw std::runtime_error("分集 ID 不合法");
+  if (!isEpisodeId(episodeId)) throw std::runtime_error("分集 ID 不合法");
 
   // ⚠ 2026-10-15 起上游把第三方客户端的播放接口整体封死了。
   //   fqnovel 域名下的 video_model / multi_video_model 对所有请求（含合法签名）
