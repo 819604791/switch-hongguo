@@ -156,7 +156,7 @@ bool isSeriesId(const std::string& id) {
   return true;
 }
 
-const Json& videoData(const Json& item) {
+bool isEpisodeId(const std::string& id) { if (id.empty() || id.size() > 64) return false; for (const unsigned char ch : id) { if (!(std::isalnum(ch) || ch == '_' || ch == '-' || ch == '.')) return false; } return true; }  const Json& videoData(const Json& item) {
   const Json* nested = jobj(item, "video_data");
   return nested ? *nested : item;
 }
@@ -736,7 +736,7 @@ Detail ContentRepo::detail(const std::string& seriesId) {
   if (episodes.empty()) throw std::runtime_error("分集数据异常");
   std::set<std::string> seen;
   for (const std::string& episode : episodes) {
-    if (!isSeriesId(episode) || !seen.insert(episode).second) {
+    if (!isEpisodeId(episode) || !seen.insert(episode).second) {
       throw std::runtime_error("分集数据异常");
     }
   }
